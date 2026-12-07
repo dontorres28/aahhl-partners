@@ -1160,7 +1160,7 @@
   var imgs = Array.prototype.slice.call(
     document.querySelectorAll('.story-media img,.audience-media img,.origin-media img,.banner img'));
   if(!imgs.length) return;
-  var BLOOM = 0.07;
+  var BLOOM = 0.12;
   function smooth(t){ return t*t*(3-2*t); }           // ease in/out of proximity
   var ticking = false;
   function update(){
@@ -1172,7 +1172,7 @@
       var prox = smooth(1 - Math.min(Math.abs(ec - vc)/max, 1)); // 1 centered, 0 far
       img.style.transform = 'scale(' + (1 + BLOOM*prox).toFixed(4) + ')';
       if(!img.closest('.banner'))                     // banner keeps its dark overlay
-        img.style.filter = 'brightness(' + (0.92 + 0.08*prox).toFixed(3) + ')';
+        img.style.filter = 'brightness(' + (0.86 + 0.14*prox).toFixed(3) + ')';
     });
     ticking = false;
   }
