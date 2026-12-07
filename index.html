@@ -61,6 +61,8 @@
     button{font-family:inherit;cursor:pointer;background:none;border:none;color:inherit}
     ::selection{background:var(--ink);color:var(--white)}
     a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--sky);outline-offset:2px;border-radius:4px}
+    .skip-link{position:absolute;left:12px;top:-60px;z-index:200;background:var(--ink);color:#fff;padding:12px 18px;border-radius:8px;font-family:'Switzer',sans-serif;font-size:13px;font-weight:600;letter-spacing:.04em;transition:top .15s ease}
+    .skip-link:focus{top:12px}
 
     /* Language toggle content visibility */
     :root[data-lang="en"] .lang-es,
@@ -196,7 +198,7 @@
     .tier-row.featured .tier-idx{color:rgba(255,255,255,.55)}
     .tier-title{font-family:'Supreme',sans-serif;font-weight:800;font-size:24px;letter-spacing:-.025em;color:var(--ink);line-height:1;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
     .tier-row.featured .tier-title{color:#fff}
-    .tier-badge{font-family:'Switzer',sans-serif;font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:5px 12px;background:var(--sky);color:var(--ink);font-weight:700;line-height:1;border-radius:20px}
+    .tier-badge{font-family:'Switzer',sans-serif;font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:5px 12px;background:var(--sky);color:var(--ink);font-weight:700;line-height:1;border-radius:20px}
     .tier-sub{margin-top:8px;font-family:'Switzer',sans-serif;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);font-weight:500}
     .tier-row.featured .tier-sub{color:rgba(255,255,255,.55)}
     .tier-tags{display:flex;flex-wrap:wrap;gap:6px}
@@ -368,6 +370,8 @@
 </head>
 <body>
 
+<a href="#main" class="skip-link" data-i18n="skip">Skip to content</a>
+
 <nav id="nav">
   <a href="/" class="nav-brand" aria-label="AAHHL home">
     <img src="images/logo.png" alt="AAHHL" class="nav-logo-img" style="height:36px">
@@ -386,6 +390,8 @@
     <a href="#contact" class="nav-cta" data-i18n="nav.cta">Partner With Us</a>
   </div>
 </nav>
+
+<main id="main">
 
 <!-- HERO -->
 <section class="hero" id="top">
@@ -451,19 +457,19 @@
     <div class="prog-card">
       <div class="prog-media"><img src="images/team-men.jpg" alt="Argentina senior men's national team" loading="lazy"></div>
       <div class="prog-body">
-        <div class="prog-name" data-i18n="prog.1.n">Senior Men</div>
+        <h3 class="prog-name" data-i18n="prog.1.n">Senior Men</h3>
       </div>
     </div>
     <div class="prog-card">
       <div class="prog-media"><img src="images/team-women.jpg" alt="Argentina women's national ice hockey team" loading="lazy" style="object-position:100% center;transform:scale(1.25);transform-origin:right center"></div>
       <div class="prog-body">
-        <div class="prog-name" data-i18n="prog.2.n">Women</div>
+        <h3 class="prog-name" data-i18n="prog.2.n">Women</h3>
       </div>
     </div>
     <div class="prog-card">
       <div class="prog-media"><img src="images/team-u16.jpg" alt="Argentina youth national team huddle" loading="lazy"></div>
       <div class="prog-body">
-        <div class="prog-name" data-i18n="prog.3.n">Juveniles</div>
+        <h3 class="prog-name" data-i18n="prog.3.n">Juveniles</h3>
       </div>
     </div>
   </div>
@@ -551,7 +557,7 @@
     <div class="tier-row featured">
       <div class="tier-idx">01</div>
       <div>
-        <div class="tier-title"><span data-i18n="tier.1.n">Founding Partner</span> <span class="tier-badge" data-i18n="tier.1.b">2 slots</span></div>
+        <h3 class="tier-title"><span data-i18n="tier.1.n">Founding Partner</span> <span class="tier-badge" data-i18n="tier.1.b">2 slots</span></h3>
         <div class="tier-sub" data-i18n="tier.1.sub">3-year minimum / Only two available</div>
         <div class="tier-price"><span data-i18n="tier.1.price">US$50,000</span> <span class="per" data-i18n="per.yr">/ yr</span></div>
       </div>
@@ -568,7 +574,7 @@
     <div class="tier-row">
       <div class="tier-idx">02</div>
       <div>
-        <div class="tier-title" data-i18n="tier.2.n">Official Partner</div>
+        <h3 class="tier-title" data-i18n="tier.2.n">Official Partner</h3>
         <div class="tier-sub" data-i18n="tier.2.sub">Category-exclusive / 4 to 6 partners</div>
         <div class="tier-price"><span data-i18n="tier.2.price">US$20,000</span> <span class="per" data-i18n="per.yr">/ yr</span></div>
       </div>
@@ -584,7 +590,7 @@
     <div class="tier-row">
       <div class="tier-idx">03</div>
       <div>
-        <div class="tier-title" data-i18n="tier.3.n">Federation Supplier</div>
+        <h3 class="tier-title" data-i18n="tier.3.n">Federation Supplier</h3>
         <div class="tier-sub" data-i18n="tier.3.sub">Product or service / Non-exclusive</div>
         <div class="tier-price"><span data-i18n="tier.3.price">US$8,000</span> <span class="per" data-i18n="per.yr">/ yr</span></div>
       </div>
@@ -599,7 +605,7 @@
     <div class="tier-row">
       <div class="tier-idx">04</div>
       <div>
-        <div class="tier-title" data-i18n="tier.4.n">Community Partner</div>
+        <h3 class="tier-title" data-i18n="tier.4.n">Community Partner</h3>
         <div class="tier-sub" data-i18n="tier.4.sub">Open / Relationship-driven</div>
         <div class="tier-price"><span data-i18n="tier.4.price">US$3,000</span> <span class="per" data-i18n="per.yr">/ yr</span></div>
       </div>
@@ -614,7 +620,7 @@
     <div class="tier-row">
       <div class="tier-idx">05</div>
       <div>
-        <div class="tier-title" data-i18n="tier.5.n">Player Patron</div>
+        <h3 class="tier-title" data-i18n="tier.5.n">Player Patron</h3>
         <div class="tier-sub" data-i18n="tier.5.sub">Standalone / Back one athlete</div>
         <div class="tier-price"><span data-i18n="tier.5.price">US$5,000</span> <span class="per" data-i18n="per.player">/ player / yr</span></div>
       </div>
@@ -723,6 +729,8 @@
   </div>
 </section>
 
+</main>
+
 <!-- MODAL -->
 <div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-heading">
   <div class="modal-box">
@@ -794,7 +802,7 @@
 (function(){
   var i18n = {
     en: {
-      'nav.story':'Story','nav.programmes':'Programmes','nav.why':'Why','nav.tiers':'Partnership','nav.cta':'Partner With Us',
+      'skip':'Skip to content','nav.story':'Story','nav.programmes':'Programmes','nav.why':'Why','nav.tiers':'Partnership','nav.cta':'Partner With Us',
       'hero.title':'Where the world ends, hockey begins.',
       'hero.sub':'Argentina&rsquo;s national ice hockey federation. For the first time, opening the doors to founding commercial partners.',
       'hero.cta1':'Partnership Tiers &rarr;','hero.cta2':'Read the Story',
@@ -870,7 +878,7 @@
       'foot.copy':'© 2026 AAHHL. All rights reserved.','foot.made':'Made in Argentina'
     },
     es: {
-      'nav.story':'Historia','nav.programmes':'Programas','nav.why':'Por qué','nav.tiers':'Patrocinio','nav.cta':'Ser Patrocinador',
+      'skip':'Saltar al contenido','nav.story':'Historia','nav.programmes':'Programas','nav.why':'Por qué','nav.tiers':'Patrocinio','nav.cta':'Ser Patrocinador',
       'hero.title':'Donde el mundo se acaba, empieza el hockey.',
       'hero.sub':'La federación argentina de hockey sobre hielo. Por primera vez en nuestra historia, abrimos las puertas a socios comerciales fundadores.',
       'hero.cta1':'Niveles de Patrocinio &rarr;','hero.cta2':'Leer la Historia',
