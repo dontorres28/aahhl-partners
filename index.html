@@ -208,15 +208,9 @@
     .tier-btn:hover{background:var(--ink);color:#fff}
     .tier-row.featured .tier-btn{background:#fff;color:var(--ink);border-color:#fff}
     .tier-row.featured .tier-btn:hover{background:var(--sky);border-color:var(--sky)}
-    .tier-price{font-family:'Supreme',sans-serif;font-weight:700;font-size:19px;color:var(--ink);letter-spacing:-.01em;margin-top:12px;white-space:nowrap}
-    .tier-price .per{font-family:'Switzer',sans-serif;font-size:11px;font-weight:500;color:var(--dim);letter-spacing:.06em;text-transform:uppercase}
-    .tier-row.featured .tier-price{color:#fff}
-    .tier-row.featured .tier-price .per{color:rgba(255,255,255,.6)}
-    .tier-addon{margin-top:1px;background:var(--white);border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;padding:24px 28px}
+    .tier-addon{margin-top:1px;background:var(--white);border-bottom:1px solid var(--line);padding:24px 28px}
     .tier-addon-h{font-family:'Supreme',sans-serif;font-weight:700;font-size:16px;color:var(--ink);letter-spacing:-.01em;margin-bottom:5px}
     .tier-addon-b{font-family:'Switzer',sans-serif;font-size:13.5px;color:var(--mid);line-height:1.55;max-width:560px}
-    .tier-addon-prices{font-family:'Switzer',sans-serif;font-size:12px;color:var(--mid);text-align:right;line-height:1.9;white-space:nowrap}
-    .tier-addon-prices strong{font-family:'Supreme',sans-serif;font-weight:700;color:var(--ink);font-size:14px}
 
     /* ORIGIN */
     .origin{display:grid;grid-template-columns:5fr 6fr;background:var(--white);border-top:1px solid var(--line)}
@@ -320,8 +314,7 @@
       .stat:nth-child(3),.stat:nth-child(4){border-bottom:none}
       .tier-row{grid-template-columns:1fr;gap:14px;padding:24px 18px}
       .tier-name{font-size:26px}
-      .tier-addon{grid-template-columns:1fr;gap:12px;padding:22px 18px}
-      .tier-addon-prices{text-align:left}
+      .tier-addon{padding:22px 18px}
       .banner{height:52vh;min-height:320px}
       .banner-quote{font-size:clamp(20px,6.5vw,34px)}
       .origin-list{gap:20px}
@@ -832,14 +825,12 @@
       'aud.source':'Source: AAHHL Meta &amp; TikTok analytics',
       'tiers.eyebrow':'Partnership','tiers.h':'Five tiers. One chance to be first.',
       'tiers.note':'Only <strong>two Founding Partner</strong> positions.<br>Three-year minimum. Category exclusive.',
-      'tier.1.n':'Founding Partner','tier.1.b':'2 slots','tier.1.sub':'3-year minimum / Only two available','tier.1.price':'US$50,000',
-      'tier.2.n':'Official Partner','tier.2.sub':'Category-exclusive / 4 to 6 partners','tier.2.price':'US$20,000',
-      'tier.3.n':'Federation Supplier','tier.3.sub':'Product or service / Non-exclusive','tier.3.price':'US$8,000',
-      'tier.4.n':'Community Partner','tier.4.sub':'Open / Relationship-driven','tier.4.price':'US$3,000',
-      'tier.5.n':'Player Patron','tier.5.sub':'Standalone / Back one athlete','tier.5.price':'US$5,000',
-      'per.yr':'/ yr','per.player':'/ player / yr',
+      'tier.1.n':'Founding Partner','tier.1.b':'2 slots','tier.1.sub':'3-year minimum / Only two available',
+      'tier.2.n':'Official Partner','tier.2.sub':'Category-exclusive / 4 to 6 partners',
+      'tier.3.n':'Federation Supplier','tier.3.sub':'Product or service / Non-exclusive',
+      'tier.4.n':'Community Partner','tier.4.sub':'Open / Relationship-driven',
+      'tier.5.n':'Player Patron','tier.5.sub':'Standalone / Back one athlete',
       'addon.h':'Patron Add-On','addon.b':'Founding and Official Partners can back an athlete at a reduced rate.',
-      'addon.founding':'Founding Partner','addon.founding.p':'US$2,750 / player','addon.official':'Official Partner','addon.official.p':'US$4,000 / player',
       'tier.cta':'Begin Conversation',
       'tag.exclusivity':'Category exclusivity','tag.branding':'Helmet &amp; jersey patch','tag.content':'Co-produced content','tag.access':'Annual strategy sessions','tag.origin':'LATAM Cup activation',
       'tag.digital':'Digital integration','tag.training':'Training-wear presence','tag.contentPartner':'Content partnership',
@@ -908,14 +899,12 @@
       'aud.source':'Fuente: Analíticas Meta y TikTok de AAHHL',
       'tiers.eyebrow':'Patrocinio','tiers.h':'Cinco niveles. Una oportunidad de ser el primero.',
       'tiers.note':'Sólo <strong>dos posiciones de Founding Partner</strong>.<br>Mínimo tres años. Categoría exclusiva.',
-      'tier.1.n':'Founding Partner','tier.1.b':'2 cupos','tier.1.sub':'Mínimo 3 años / Solo dos disponibles','tier.1.price':'US$50.000',
-      'tier.2.n':'Official Partner','tier.2.sub':'Exclusividad por categoría / 4 a 6 socios','tier.2.price':'US$20.000',
-      'tier.3.n':'Proveedor Oficial','tier.3.sub':'Producto o servicio / No exclusiva','tier.3.price':'US$8.000',
-      'tier.4.n':'Socio Comunitario','tier.4.sub':'Abierto / Basado en la relación','tier.4.price':'US$3.000',
-      'tier.5.n':'Padrino de Jugador','tier.5.sub':'Individual / Apadriná a un atleta','tier.5.price':'US$5.000',
-      'per.yr':'/ año','per.player':'/ jugador / año',
+      'tier.1.n':'Founding Partner','tier.1.b':'2 cupos','tier.1.sub':'Mínimo 3 años / Solo dos disponibles',
+      'tier.2.n':'Official Partner','tier.2.sub':'Exclusividad por categoría / 4 a 6 socios',
+      'tier.3.n':'Proveedor Oficial','tier.3.sub':'Producto o servicio / No exclusiva',
+      'tier.4.n':'Socio Comunitario','tier.4.sub':'Abierto / Basado en la relación',
+      'tier.5.n':'Padrino de Jugador','tier.5.sub':'Individual / Apadriná a un atleta',
       'addon.h':'Adicional de Padrinazgo','addon.b':'Los Socios Fundadores y Oficiales pueden apadrinar a un atleta a tarifa reducida.',
-      'addon.founding':'Socio Fundador','addon.founding.p':'US$2.750 / jugador','addon.official':'Socio Oficial','addon.official.p':'US$4.000 / jugador',
       'tier.cta':'Iniciar Conversación',
       'tag.exclusivity':'Exclusividad de categoría','tag.branding':'Parche en casco y camiseta','tag.content':'Contenido co-producido','tag.access':'Sesiones de estrategia anuales','tag.origin':'Activación en LATAM Cup',
       'tag.digital':'Integración digital','tag.training':'Presencia en indumentaria de entrenamiento','tag.contentPartner':'Alianza de contenido',
