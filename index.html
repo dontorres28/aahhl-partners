@@ -216,6 +216,7 @@
     .origin{display:grid;grid-template-columns:5fr 6fr;background:var(--white);border-top:1px solid var(--line)}
     .origin-media{position:relative;overflow:hidden;min-height:640px;order:2;background:var(--paper-2)}
     .origin-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+    .story-media img,.audience-media img,.origin-media img,.banner img{transform-origin:center;will-change:transform}
     .origin-body{padding:clamp(56px,7vw,120px) clamp(28px,5vw,88px);display:flex;flex-direction:column;justify-content:center;border-right:1px solid var(--line);order:1}
     .origin-list{margin-top:40px;border-top:2px solid var(--ink)}
     .origin-item{padding:22px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:44px 1fr;gap:20px;align-items:baseline}
@@ -1151,6 +1152,34 @@
     }
   }
   window.addEventListener('scroll', onScroll, {passive:true});
+})();
+
+// ── Section image bloom (scroll-linked crossfade stack) ──────
+(function(){
+  if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var imgs = Array.prototype.slice.call(
+    document.querySelectorAll('.story-media img,.audience-media img,.origin-media img,.banner img'));
+  if(!imgs.length) return;
+  var BLOOM = 0.07;
+  function smooth(t){ return t*t*(3-2*t); }           // ease in/out of proximity
+  var ticking = false;
+  function update(){
+    var vc = window.innerHeight / 2;
+    imgs.forEach(function(img){
+      var r = img.getBoundingClientRect();
+      var ec = r.top + r.height/2;
+      var max = window.innerHeight/2 + r.height/2;
+      var prox = smooth(1 - Math.min(Math.abs(ec - vc)/max, 1)); // 1 centered, 0 far
+      img.style.transform = 'scale(' + (1 + BLOOM*prox).toFixed(4) + ')';
+      if(!img.closest('.banner'))                     // banner keeps its dark overlay
+        img.style.filter = 'brightness(' + (0.92 + 0.08*prox).toFixed(3) + ')';
+    });
+    ticking = false;
+  }
+  function onScroll(){ if(!ticking){ requestAnimationFrame(update); ticking = true; } }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  window.addEventListener('resize', onScroll, {passive:true});
+  update();
 })();
 
   // ── Stats count-up ───────────────────────────────────────────
