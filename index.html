@@ -242,9 +242,11 @@
     .contact-fact dd a:hover{border-bottom-color:var(--ink);color:var(--ink)}
     .contact-form{background:var(--paper);padding:clamp(28px,4vw,42px);border:1px solid var(--line);display:flex;flex-direction:column;gap:18px;border-radius:24px;box-shadow:0 1px 3px rgba(10,10,10,.04),0 12px 40px rgba(10,10,10,.05)}
     .form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-    .form-group{display:flex;flex-direction:column;gap:8px}
-    .form-label{font-family:'Switzer',sans-serif;font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
-    .form-label .req{color:#c0392b;margin-left:3px;font-size:11px}
+    .form-group{position:relative}
+    .form-label{position:absolute;left:12px;top:16px;font-family:'Switzer',sans-serif;font-size:15px;font-weight:400;letter-spacing:0;text-transform:none;color:var(--dim);pointer-events:none;background:transparent;padding:0 5px;transition:top .16s ease,left .16s ease,font-size .16s ease,color .16s ease,letter-spacing .16s ease}
+    .form-label .req{color:#c0392b;margin-left:2px}
+    .form-input:focus~.form-label,.form-input:not(:placeholder-shown)~.form-label,.form-textarea:focus~.form-label,.form-textarea:not(:placeholder-shown)~.form-label,.form-select~.form-label{top:-8px;left:13px;font-size:10.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;background:var(--paper)}
+    .form-input:focus~.form-label,.form-textarea:focus~.form-label{color:var(--sky-dark)}
     .form-input,.form-textarea,.form-select{background:rgba(255,255,255,.5);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid var(--line);color:var(--text);font-family:'Switzer',sans-serif;font-size:15px;padding:15px 17px;outline:none;transition:border-color .18s,background .18s,box-shadow .18s;width:100%;border-radius:16px}
     .form-input::placeholder,.form-textarea::placeholder{color:var(--dim)}
     .form-input:focus,.form-textarea:focus,.form-select:focus{border-color:var(--sky-dark);background:rgba(92,177,230,.08);box-shadow:0 0 0 3px rgba(92,177,230,.14)}
@@ -561,7 +563,6 @@
       <div>
         <h3 class="tier-title"><span data-i18n="tier.1.n">Founding Partner</span> <span class="tier-badge" data-i18n="tier.1.b">2 slots</span></h3>
         <div class="tier-sub" data-i18n="tier.1.sub">3-year minimum / Only two available</div>
-        <div class="tier-price"><span data-i18n="tier.1.price">US$50,000</span> <span class="per" data-i18n="per.yr">/ yr</span></div>
       </div>
       <div class="tier-tags">
         <span class="tier-tag" data-i18n="tag.exclusivity">Category exclusivity</span>
@@ -578,7 +579,6 @@
       <div>
         <h3 class="tier-title" data-i18n="tier.2.n">Official Partner</h3>
         <div class="tier-sub" data-i18n="tier.2.sub">Category-exclusive / 4 to 6 partners</div>
-        <div class="tier-price"><span data-i18n="tier.2.price">US$20,000</span> <span class="per" data-i18n="per.yr">/ yr</span></div>
       </div>
       <div class="tier-tags">
         <span class="tier-tag" data-i18n="tag.exclusivity">Category exclusivity</span>
@@ -594,7 +594,6 @@
       <div>
         <h3 class="tier-title" data-i18n="tier.3.n">Federation Supplier</h3>
         <div class="tier-sub" data-i18n="tier.3.sub">Product or service / Non-exclusive</div>
-        <div class="tier-price"><span data-i18n="tier.3.price">US$8,000</span> <span class="per" data-i18n="per.yr">/ yr</span></div>
       </div>
       <div class="tier-tags">
         <span class="tier-tag" data-i18n="tag.designation">Official designation</span>
@@ -609,7 +608,6 @@
       <div>
         <h3 class="tier-title" data-i18n="tier.4.n">Community Partner</h3>
         <div class="tier-sub" data-i18n="tier.4.sub">Open / Relationship-driven</div>
-        <div class="tier-price"><span data-i18n="tier.4.price">US$3,000</span> <span class="per" data-i18n="per.yr">/ yr</span></div>
       </div>
       <div class="tier-tags">
         <span class="tier-tag" data-i18n="tag.local">Local event visibility</span>
@@ -624,7 +622,6 @@
       <div>
         <h3 class="tier-title" data-i18n="tier.5.n">Player Patron</h3>
         <div class="tier-sub" data-i18n="tier.5.sub">Standalone / Back one athlete</div>
-        <div class="tier-price"><span data-i18n="tier.5.price">US$5,000</span> <span class="per" data-i18n="per.player">/ player / yr</span></div>
       </div>
       <div class="tier-tags">
         <span class="tier-tag" data-i18n="tag.player">&ldquo;Presented by&rdquo; rights</span>
@@ -638,10 +635,6 @@
       <div>
         <div class="tier-addon-h" data-i18n="addon.h">Patron Add-On</div>
         <div class="tier-addon-b" data-i18n="addon.b">Founding and Official Partners can back an athlete at a reduced rate.</div>
-      </div>
-      <div class="tier-addon-prices">
-        <div><span data-i18n="addon.founding">Founding Partner</span> <strong data-i18n="addon.founding.p">US$2,750 / player</strong></div>
-        <div><span data-i18n="addon.official">Official Partner</span> <strong data-i18n="addon.official.p">US$4,000 / player</strong></div>
       </div>
     </div>
 
@@ -708,18 +701,18 @@
     <div>
       <form class="contact-form" id="contact-form">
         <div class="form-row">
-          <div class="form-group"><label class="form-label" for="fn" data-i18n="form.fn">First Name<span class="req">*</span></label><input class="form-input" id="fn" type="text" autocomplete="given-name" required></div>
-          <div class="form-group"><label class="form-label" for="ln" data-i18n="form.ln">Last Name<span class="req">*</span></label><input class="form-input" id="ln" type="text" autocomplete="family-name" required></div>
+          <div class="form-group"><input class="form-input" id="fn" type="text" autocomplete="given-name" placeholder=" " required><label class="form-label" for="fn" data-i18n="form.fn">First Name<span class="req">*</span></label></div>
+          <div class="form-group"><input class="form-input" id="ln" type="text" autocomplete="family-name" placeholder=" " required><label class="form-label" for="ln" data-i18n="form.ln">Last Name<span class="req">*</span></label></div>
         </div>
         <div class="form-row">
-          <div class="form-group"><label class="form-label" for="em" data-i18n="form.em">Email<span class="req">*</span></label><input class="form-input" id="em" type="email" autocomplete="email" required></div>
-          <div class="form-group"><label class="form-label" for="co" data-i18n="form.co">Company<span class="req">*</span></label><input class="form-input" id="co" type="text" autocomplete="organization" required></div>
+          <div class="form-group"><input class="form-input" id="em" type="email" autocomplete="email" placeholder=" " required><label class="form-label" for="em" data-i18n="form.em">Email<span class="req">*</span></label></div>
+          <div class="form-group"><input class="form-input" id="co" type="text" autocomplete="organization" placeholder=" " required><label class="form-label" for="co" data-i18n="form.co">Company<span class="req">*</span></label></div>
         </div>
         <div class="form-group">
-          <label class="form-label" for="tier" data-i18n="form.tier">Partnership Tier</label>
           <select class="form-select" id="tier"></select>
+          <label class="form-label" for="tier" data-i18n="form.tier">Partnership Tier</label>
         </div>
-        <div class="form-group"><label class="form-label" for="msg" data-i18n="form.msg">Message</label><textarea class="form-textarea" id="msg" required data-i18n-placeholder="form.msg.ph" placeholder="Tell us about your brand and the fit you&rsquo;re seeing."></textarea></div>
+        <div class="form-group"><textarea class="form-textarea" id="msg" required placeholder=" "></textarea><label class="form-label" for="msg" data-i18n="form.msg">Message</label></div>
         <button type="submit" class="form-submit" id="submit-btn" data-i18n="form.send">Send Message &rarr;</button>
         
       </form>
@@ -741,18 +734,18 @@
     <p class="modal-sub" data-i18n="contact.lede">Every message goes to the three names above. Response within 48 hours.</p>
     <form class="contact-form" id="modal-form">
       <div class="form-row">
-        <div class="form-group"><label class="form-label" for="m-fn" data-i18n="form.fn">First Name<span class="req">*</span></label><input class="form-input" id="m-fn" type="text" autocomplete="given-name" required></div>
-        <div class="form-group"><label class="form-label" for="m-ln" data-i18n="form.ln">Last Name<span class="req">*</span></label><input class="form-input" id="m-ln" type="text" autocomplete="family-name" required></div>
+        <div class="form-group"><input class="form-input" id="m-fn" type="text" autocomplete="given-name" placeholder=" " required><label class="form-label" for="m-fn" data-i18n="form.fn">First Name<span class="req">*</span></label></div>
+        <div class="form-group"><input class="form-input" id="m-ln" type="text" autocomplete="family-name" placeholder=" " required><label class="form-label" for="m-ln" data-i18n="form.ln">Last Name<span class="req">*</span></label></div>
       </div>
       <div class="form-row">
-        <div class="form-group"><label class="form-label" for="m-em" data-i18n="form.em">Email<span class="req">*</span></label><input class="form-input" id="m-em" type="email" autocomplete="email" required></div>
-        <div class="form-group"><label class="form-label" for="m-co" data-i18n="form.co">Company<span class="req">*</span></label><input class="form-input" id="m-co" type="text" autocomplete="organization" required></div>
+        <div class="form-group"><input class="form-input" id="m-em" type="email" autocomplete="email" placeholder=" " required><label class="form-label" for="m-em" data-i18n="form.em">Email<span class="req">*</span></label></div>
+        <div class="form-group"><input class="form-input" id="m-co" type="text" autocomplete="organization" placeholder=" " required><label class="form-label" for="m-co" data-i18n="form.co">Company<span class="req">*</span></label></div>
       </div>
       <div class="form-group">
-        <label class="form-label" for="m-tier" data-i18n="form.tier">Partnership Tier</label>
         <select class="form-select" id="m-tier"></select>
+        <label class="form-label" for="m-tier" data-i18n="form.tier">Partnership Tier</label>
       </div>
-      <div class="form-group"><label class="form-label" for="m-msg" data-i18n="form.msg">Message</label><textarea class="form-textarea" id="m-msg" required data-i18n-placeholder="form.msg.ph" placeholder="Tell us about your brand and the fit you're seeing."></textarea></div>
+      <div class="form-group"><textarea class="form-textarea" id="m-msg" required placeholder=" "></textarea><label class="form-label" for="m-msg" data-i18n="form.msg">Message</label></div>
       <button type="submit" class="form-submit" id="m-submit-btn" data-i18n="form.send">Send Message &rarr;</button>
     </form>
     <div id="modal-success" style="display:none;text-align:center;padding:2rem 0;">
