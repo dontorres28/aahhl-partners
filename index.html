@@ -869,7 +869,7 @@
       'form.msg.ph':'Tell us about your brand and the fit you’re seeing.',
       'form.send':'Send Message &rarr;','form.sending':'Sending&hellip;',
       'form.note':'Your message goes directly to Julián Baumann, Benjamin Chubbs, and Federico Dolan.',
-      'form.successH':'Message received.','form.successP':'The AAHHL partnership team will be in touch within 48 hours.',
+      'form.successH':'Your email is ready to send.','form.successP':'We just opened a pre-filled message to info@aahhl-partners.com. Add anything you like and hit send.',
       'form.selectTier':'Select a tier…','form.exploring':'Not sure yet, exploring',
       'foot.tag':'Asociación Argentina de Hockey sobre Hielo. IIHF member federation since 1997. AMERIGOL Latam Cup Champions.',
       'foot.explore':'Explore','foot.follow':'Follow','foot.contact':'Contact',
@@ -945,7 +945,7 @@
       'form.msg.ph':'Cuéntenos sobre su marca y el encaje que ven.',
       'form.send':'Enviar Mensaje &rarr;','form.sending':'Enviando&hellip;',
       'form.note':'Su mensaje llega directamente a Julián Baumann, Benjamin Chubbs y Federico Dolan.',
-      'form.successH':'Mensaje recibido.','form.successP':'El equipo de patrocinios de la AAHHL estará en contacto dentro de 48 horas.',
+      'form.successH':'Tu email está listo.','form.successP':'Abrimos un mensaje ya completo para info@aahhl-partners.com. Agregá lo que quieras y tocá enviar.',
       'form.selectTier':'Seleccione un nivel…','form.exploring':'Aún no sé, explorando',
       'foot.tag':'Asociación Argentina de Hockey sobre Hielo. Federación miembro de la IIHF desde 1997. Campeones AMERIGOL Latam Cup.',
       'foot.explore':'Explorar','foot.follow':'Seguir','foot.contact':'Contacto',
@@ -1097,64 +1097,55 @@
     });
   });
 
-  function submitToWeb3Forms(fields, onSuccess, onError) {
-    var fd = new FormData();
-    fd.append('access_key', '0dcbfcf0-996d-4993-b3bd-e0d0c9414b43');
-    Object.keys(fields).forEach(function(k){ fd.append(k, fields[k]); });
-    fetch('https://api.web3forms.com/submit', { method: 'POST', body: fd })
-      .then(function(r){ return r.json(); })
-      .then(function(d){ if (d.success) onSuccess(); else onError(d.message); })
-      .catch(function(){ onError(); });
+  function openMailto(fields) {
+    var lang = document.documentElement.getAttribute('data-lang') || 'en';
+    var L = (lang === 'es')
+      ? { subj:'Consulta de patrocinio', name:'Nombre', email:'Email', company:'Empresa', tier:'Nivel', msg:'Mensaje' }
+      : { subj:'Partnership inquiry', name:'Name', email:'Email', company:'Company', tier:'Tier', msg:'Message' };
+    var subject = L.subj + (fields.company ? ': ' + fields.company : '');
+    var body = [
+      L.name + ': ' + fields.name,
+      L.email + ': ' + fields.email,
+      L.company + ': ' + fields.company,
+      L.tier + ': ' + fields.tier,
+      '',
+      L.msg + ':',
+      fields.message
+    ].join('\n');
+    window.location.href = 'mailto:info@aahhl-partners.com?subject=' +
+      encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
   }
 
   // Modal form submit
   var modalForm = document.getElementById('modal-form');
   var modalSuccess = document.getElementById('modal-success');
-  var modalSubmitBtn = document.getElementById('m-submit-btn');
   modalForm.addEventListener('submit', function(e){
     e.preventDefault();
-    var lang = document.documentElement.getAttribute('data-lang') || 'en';
-    modalSubmitBtn.disabled = true;
-    modalSubmitBtn.innerHTML = i18n[lang]['form.sending'];
-    submitToWeb3Forms({
+    openMailto({
       name: document.getElementById('m-fn').value + ' ' + document.getElementById('m-ln').value,
       email: document.getElementById('m-em').value,
       company: document.getElementById('m-co').value,
       tier: document.getElementById('m-tier').value,
-      message: document.getElementById('m-msg').value,
-      _lang: lang
-    }, function(){
-      modalForm.style.display = 'none';
-      modalSuccess.style.display = 'block';
-    }, function(){
-      modalSubmitBtn.disabled = false;
-      modalSubmitBtn.innerHTML = i18n[lang]['form.send'];
+      message: document.getElementById('m-msg').value
     });
+    modalForm.style.display = 'none';
+    modalSuccess.style.display = 'block';
   });
 
   var form = document.getElementById('contact-form');
   var success = document.getElementById('form-success');
-  var submitBtn = document.getElementById('submit-btn');
   form.addEventListener('submit', function(e){
     e.preventDefault();
-    var lang = document.documentElement.getAttribute('data-lang') || 'en';
-    submitBtn.disabled = true;
-    submitBtn.innerHTML = i18n[lang]['form.sending'];
-    submitToWeb3Forms({
+    openMailto({
       name: document.getElementById('fn').value + ' ' + document.getElementById('ln').value,
       email: document.getElementById('em').value,
       company: document.getElementById('co').value,
       tier: document.getElementById('tier').value,
-      message: document.getElementById('msg').value,
-      _lang: lang
-    }, function(){
-      form.style.display = 'none';
-      success.style.display = 'block';
-      success.scrollIntoView({behavior:'smooth', block:'center'});
-    }, function(){
-      submitBtn.disabled = false;
-      submitBtn.innerHTML = i18n[lang]['form.send'];
+      message: document.getElementById('msg').value
     });
+    form.style.display = 'none';
+    success.style.display = 'block';
+    success.scrollIntoView({behavior:'smooth', block:'center'});
   });
 })();
 
