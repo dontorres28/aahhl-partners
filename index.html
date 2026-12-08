@@ -1134,24 +1134,23 @@
   });
 })();
 
-// ── Hero parallax ────────────────────────────────────────────
+// ── Hero parallax + bloom ────────────────────────────────────
 (function(){
   var bg = document.querySelector('.hero-bg img');
   if(!bg) return;
   if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var ticking = false;
-  function onScroll(){
-    if(!ticking){
-      requestAnimationFrame(function(){
-        var s = window.scrollY;
-        if(s < window.innerHeight * 1.4)
-          bg.style.transform = 'translateY(' + (s * 0.28) + 'px)';
-        ticking = false;
-      });
-      ticking = true;
+  function update(){
+    var s = window.scrollY, vh = window.innerHeight;
+    if(s < vh * 1.4){
+      var prox = 1 - Math.min(s / vh, 1);            // 1 at top (bloomed), 0 once scrolled past
+      bg.style.transform = 'translateY(' + (s * 0.28) + 'px) scale(' + (1 + 0.12*prox).toFixed(4) + ')';
     }
+    ticking = false;
   }
+  function onScroll(){ if(!ticking){ requestAnimationFrame(update); ticking = true; } }
   window.addEventListener('scroll', onScroll, {passive:true});
+  update();
 })();
 
 // ── Section image bloom (scroll-linked crossfade stack) ──────
