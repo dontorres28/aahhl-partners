@@ -122,14 +122,19 @@
     .lede{font-family:'Satoshi',sans-serif;font-size:16px;line-height:1.6;color:var(--mid);max-width:560px;margin-top:26px;font-weight:400}
 
     /* STATS */
-    .stats{background:var(--white);border-bottom:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr)}
+    .stats{background:var(--white);border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr 1.5fr 1fr 1fr}
     .stat{padding:52px 40px 48px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:0;position:relative;overflow:hidden}
     .stat:last-child{border-right:none}
     .stat::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:transparent;transition:background .4s ease}
     .stat.in-view::before{background:var(--sky)}
-    .stat-num{font-family:'Cabinet Grotesk',sans-serif;font-weight:800;font-size:clamp(60px,6.5vw,100px);line-height:.88;letter-spacing:-.05em;color:var(--ink);display:flex;align-items:baseline;gap:3px;margin-bottom:16px}
+    .stat.feature{background:var(--paper)}
+    .stat.feature.in-view::before{height:3px}
+    .stat-num{font-family:'Cabinet Grotesk',sans-serif;font-weight:800;font-size:clamp(44px,4.4vw,74px);line-height:.88;letter-spacing:-.05em;color:var(--ink);display:flex;align-items:baseline;gap:3px;margin-bottom:16px}
+    .stat.feature .stat-num{font-size:clamp(60px,7.6vw,128px);margin-bottom:20px}
     .stat-num .unit{font-size:.38em;font-weight:700;color:var(--dim);letter-spacing:0;margin-bottom:2px}
+    .stat.feature .stat-num .unit{color:var(--sky-dark)}
     .stat-note{font-size:13px;color:var(--mid);line-height:1.6;max-width:220px;font-weight:400}
+    .stat.feature .stat-note{color:var(--text);font-weight:500;max-width:260px}
 
     /* STORY */
     .story{display:grid;grid-template-columns:5fr 6fr;background:var(--white)}
@@ -190,11 +195,13 @@
     .tiers-note{font-family:'Satoshi',sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);text-align:right;line-height:2;font-weight:500}
     .tiers-note strong{color:var(--ink);font-weight:700}
     .tier-table{border-top:2px solid var(--ink);background:var(--white)}
-    .tier-row{display:grid;grid-template-columns:60px 1.4fr 2fr auto;gap:32px;align-items:center;padding:30px 28px;border-bottom:1px solid var(--line);transition:background .2s ease}
-    .tier-row:hover{background:var(--paper-2)}
+    .tier-row{position:relative;display:grid;grid-template-columns:60px 1.4fr 2fr auto;gap:32px;align-items:center;padding:30px 28px;border-bottom:1px solid var(--line);transition:background .2s ease,box-shadow .3s cubic-bezier(.22,1,.36,1),transform .3s cubic-bezier(.22,1,.36,1)}
+    .tier-row:hover{background:var(--paper-2);box-shadow:0 12px 36px rgba(10,10,10,.1);transform:translateY(-3px);z-index:1}
     .tier-row.featured{background:var(--ink);color:#fff;border-bottom:1px solid var(--line-dark)}
-    .tier-row.featured:hover{background:var(--ink-2)}
-    .tier-idx{font-family:'Satoshi',sans-serif;font-size:12px;color:var(--dim);letter-spacing:.12em;font-weight:500}
+    .tier-row.featured:hover{background:var(--ink-2);box-shadow:0 16px 48px rgba(10,10,10,.34)}
+    .tier-idx{font-family:'Satoshi',sans-serif;font-size:12px;color:var(--dim);letter-spacing:.12em;font-weight:500;transition:color .2s ease}
+    .tier-row:hover .tier-idx{color:var(--sky-dark)}
+    .tier-row.featured:hover .tier-idx{color:var(--sky)}
     .tier-row.featured .tier-idx{color:rgba(255,255,255,.55)}
     .tier-title{font-family:'Cabinet Grotesk',sans-serif;font-weight:800;font-size:24px;letter-spacing:-.025em;color:var(--ink);line-height:1;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
     .tier-row.featured .tier-title{color:#fff}
@@ -420,8 +427,8 @@
     <div class="stat-num">59<span class="unit">K</span></div>
     <div class="stat-note" data-i18n="stat.1.note">Social followers across Instagram &amp; TikTok, growing weekly.</div>
   </div>
-  <div class="stat">
-    
+  <div class="stat feature">
+
     <div class="stat-num">3.6<span class="unit">M</span></div>
     <div class="stat-note" data-i18n="stat.2.note">Organic views. Zero paid media. No production budget.</div>
   </div>
@@ -567,7 +574,7 @@
       </div>
       <div class="tier-tags">
         <span class="tier-tag" data-i18n="tag.exclusivity">Category exclusivity</span>
-        <span class="tier-tag" data-i18n="tag.branding">Helmet &amp; chest</span>
+        <span class="tier-tag" data-i18n="tag.branding">Helmet &amp; pant shells</span>
         <span class="tier-tag" data-i18n="tag.content">Co-produced content</span>
         <span class="tier-tag" data-i18n="tag.access">Leadership access</span>
         <span class="tier-tag" data-i18n="tag.origin">Origin story rights</span>
@@ -841,7 +848,7 @@
       'tier.5.n':'Player Patron','tier.5.sub':'Standalone / Back one athlete',
       'addon.h':'Patron Add-On','addon.b':'Founding and Official Partners can back an athlete at a reduced rate.',
       'tier.cta':'Begin Conversation',
-      'tag.exclusivity':'Category exclusivity','tag.branding':'Helmet &amp; jersey patch','tag.content':'Co-produced content','tag.access':'Annual strategy sessions','tag.origin':'LATAM Cup activation',
+      'tag.exclusivity':'Category exclusivity','tag.branding':'Helmet &amp; pant shells','tag.content':'Co-produced content','tag.access':'Annual strategy sessions','tag.origin':'LATAM Cup activation',
       'tag.digital':'Digital integration','tag.training':'Training-wear presence','tag.contentPartner':'Content partnership',
       'tag.designation':'Official designation','tag.product':'Product integration','tag.visibility':'Federation visibility',
       'tag.local':'Local event visibility','tag.regional':'Regional rights','tag.community':'Community activation',
@@ -915,7 +922,7 @@
       'tier.5.n':'Padrino de Jugador','tier.5.sub':'Individual / Apadriná a un atleta',
       'addon.h':'Adicional de Padrinazgo','addon.b':'Los Socios Fundadores y Oficiales pueden apadrinar a un atleta a tarifa reducida.',
       'tier.cta':'Iniciar Conversación',
-      'tag.exclusivity':'Exclusividad de categoría','tag.branding':'Parche en casco y camiseta','tag.content':'Contenido co-producido','tag.access':'Sesiones de estrategia anuales','tag.origin':'Activación en LATAM Cup',
+      'tag.exclusivity':'Exclusividad de categoría','tag.branding':'Casco y fundas de pantalón','tag.content':'Contenido co-producido','tag.access':'Sesiones de estrategia anuales','tag.origin':'Activación en LATAM Cup',
       'tag.digital':'Integración digital','tag.training':'Presencia en indumentaria de entrenamiento','tag.contentPartner':'Alianza de contenido',
       'tag.designation':'Denominación oficial','tag.product':'Integración de producto','tag.visibility':'Visibilidad de la federación',
       'tag.local':'Visibilidad en eventos locales','tag.regional':'Derechos regionales','tag.community':'Activación comunitaria',
